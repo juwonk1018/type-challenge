@@ -18,7 +18,9 @@
 
 /* _____________ 여기에 코드 작성 _____________ */
 
-type MyExclude<T, U> = any;
+// Union Type은 따로 조건부 타입을 평과하고, 결과를 다시 유니온으로 합침.
+
+type MyExclude<T, U> = T extends U ? never : T;
 
 /* _____________ 테스트 케이스 _____________ */
 import type { Equal, Expect } from "@type-challenges/utils";
