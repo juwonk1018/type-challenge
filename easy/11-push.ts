@@ -18,7 +18,7 @@
 
 /* _____________ 여기에 코드 작성 _____________ */
 
-type Push<T, U> = any;
+type Push<T extends any[], U> = [...T, U];
 
 /* _____________ 테스트 케이스 _____________ */
 import type { Equal, Expect } from "@type-challenges/utils";
