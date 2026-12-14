@@ -22,7 +22,12 @@
 
 /* _____________ 여기에 코드 작성 _____________ */
 
-type Length<T> = any;
+// T에 어떤 값을 넣었을 때 error가 발생하게 하려면, T 선언 시 extends로 범위를 막으면 된다.
+// 이전에는 eqaul 뒤에서 T extends readonly any[]를 해서 틀렸었음.
+
+type Length<T extends readonly any[]> = T extends { length: number }
+  ? T["length"]
+  : never;
 
 /* _____________ 테스트 케이스 _____________ */
 import type { Equal, Expect } from "@type-challenges/utils";
