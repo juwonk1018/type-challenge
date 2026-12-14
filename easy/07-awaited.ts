@@ -22,7 +22,9 @@
 
 /* _____________ 여기에 코드 작성 _____________ */
 
-type MyAwaited<T> = any;
+// PromiseLike는 처음 보는 타입
+
+type MyAwaited<T> = T extends PromiseLike<infer U> ? MyAwaited<U> : T;
 
 /* _____________ 테스트 케이스 _____________ */
 import type { Equal, Expect } from "@type-challenges/utils";
