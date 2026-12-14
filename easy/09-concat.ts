@@ -18,7 +18,10 @@
 
 /* _____________ 여기에 코드 작성 _____________ */
 
-type Concat<T, U> = any;
+type Concat<T extends readonly unknown[], U extends readonly unknown[]> = [
+  ...T,
+  ...U,
+];
 
 /* _____________ 테스트 케이스 _____________ */
 import type { Equal, Expect } from "@type-challenges/utils";
